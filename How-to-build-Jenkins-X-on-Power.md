@@ -61,5 +61,3 @@ make test-report-html
 ```   
 _**Note:** There are few test case failures which are intermittent and may pass on multiple run._
 
-### References:
-  [JX Building Guide](https://github.com/jenkins-x/jx/blob/master/docs/contributing/hacking.md)  
