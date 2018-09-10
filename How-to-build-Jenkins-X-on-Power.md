@@ -59,5 +59,5 @@ make test-slow-integration
 ```shell
 make test-report-html
 ```   
-_**Note:** There are few test case failures which are intermittent and may pass on multiple run._
+_**Note:** There are few test case failures observed on power for helm and cmd module._
 
