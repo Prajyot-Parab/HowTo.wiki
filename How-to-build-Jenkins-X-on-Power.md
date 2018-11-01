@@ -59,5 +59,5 @@ make test-slow-integration
 ```shell
 make test-report-html
 ```   
-_**Note:** There are few test case failures observed on power for helm and cmd module._
+_**Note:** There are few test case failures observed on power for helm, kube and cmd module._
 
