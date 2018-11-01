@@ -7,16 +7,16 @@
 *    wget
 *    make
 *    tar
-*    Go 1.9 or later   
+*    Go 1.11.x or later   
 *    dep
 
 ### Configuring Go
 -- The jx's binary eCLI is built on your machine in your GO Path.
 ```shell
 sudo su
-wget https://storage.googleapis.com/golang/go1.10.1.linux-ppc64le.tar.gz
-chmod ugo+r go1.10.1.linux-ppc64le.tar.gz
-tar -C /usr/local -xzf go1.10.1.linux-ppc64le.tar.gz
+wget https://dl.google.com/go/go1.11.1.linux-ppc64le.tar.gz
+chmod ugo+r go1.11.1.linux-ppc64le.tar.gz
+tar -C /usr/local -xzf go1.11.1.linux-ppc64le.tar.gz
 export PATH=$PATH:/usr/local/go/bin
 export GOPATH=/<source_root>/
 ```
