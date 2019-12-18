@@ -1,14 +1,8 @@
 ### Workflow to build Manifest (amd64,ppc64le)
 
-`make all-build all-containers all-push all-manifests`
+`make all-containers all-push all-manifests`
 
 **Makefile Targets :**
-
-* `all-build`
-```
-Build binaries for all the platforms part of (CLI_PLATFORMS list)
-Binaries will be created for : linux-amd64 linux-arm linux-arm64 darwin-amd64 windows-amd64 linux-ppc64le
-```
 
 * `all-containers`
 ```
