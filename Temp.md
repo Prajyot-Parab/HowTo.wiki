@@ -40,16 +40,6 @@ cp $GOPATH/bin/terraform-provider-random ~/.terraform.d/plugins/terraform-provid
 Note: Set <TAG> to compatible version eg. v2.3.0
 ```
 
-**terraform-provider-null >=2.1, <3.0**: Please refer to the section below for instructions on installing the null provider plugin. For [more information](https://github.com/hashicorp/terraform-provider-null#building-the-provider).
-```
-git clone --branch <TAG> https://github.com/terraform-providers/terraform-provider-null $GOPATH/src/github.com/terraform-providers/terraform-provider-null
-cd $GOPATH/src/github.com/terraform-providers/terraform-provider-null
-make build
-cp $GOPATH/bin/terraform-provider-null ~/.terraform.d/plugins/terraform-provider-null_<TAG>
-
-Note: Set <TAG> to compatible version eg. v2.1.2
-```
-
 **terraform-provider-ignition >=1.2, <2.0**: Please refer to the section below for instructions on installing the ignition provider plugin. For [more information](https://github.com/terraform-providers/terraform-provider-ignition#building-the-provider).
 ```
 git clone --branch <TAG> https://github.com/terraform-providers/terraform-provider-ignition $GOPATH/src/github.com/terraform-providers/terraform-provider-ignition
@@ -58,6 +48,16 @@ make build
 cp $GOPATH/bin/terraform-provider-ignition ~/.terraform.d/plugins/terraform-provider-ignition_<TAG>
 
 Note: Set <TAG> to compatible version eg. v1.2.1
+```
+
+**terraform-provider-null >=2.1, <3.0**: Please refer to the section below for instructions on installing the null provider plugin. For [more information](https://github.com/hashicorp/terraform-provider-null#building-the-provider).
+```
+git clone --branch <TAG> https://github.com/terraform-providers/terraform-provider-null $GOPATH/src/github.com/terraform-providers/terraform-provider-null
+cd $GOPATH/src/github.com/terraform-providers/terraform-provider-null
+make build
+cp $GOPATH/bin/terraform-provider-null ~/.terraform.d/plugins/terraform-provider-null_<TAG>
+
+Note: Set <TAG> to compatible version eg. v2.1.2
 ```
 
 Upon successful completion. Please follow the instructions outlined here
