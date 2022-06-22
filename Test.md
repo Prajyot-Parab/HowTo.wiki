@@ -38,8 +38,6 @@ WIP list for the scenarios covered in IBMPowerVSCluster controller tests :
   - Should Reconcile IBMPowerVSCluster with requeue
   - Should fail Reconcile with GetOwnerCluster failure
   - Should Reconcile successfully if no IBMPowerVSCluster found
-
-* [ ]  Test create requeue requests For Unpaused Cluster:
   - Should not create reconcile request for deleted clusters
   - Should not create reconcile request if infrastructure ref for IBMPowerVSCluster on owner cluster is not set
   - Should create reconcile request if IBMPowerVSCluster not found
