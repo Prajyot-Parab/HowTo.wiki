@@ -1,10 +1,15 @@
 # Prerequisites
-
 1. Install `kubectl` tool (see [here](https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl-binary-with-curl-on-linux))
 2. Install `kind` tool (see [here](https://github.com/kubernetes-sigs/kind#installation-and-usage))
 3. An appropriately configured [Go development environment](https://golang.org/doc/install)
 4. Install `clusterctl` tool (see [here](https://cluster-api.sigs.k8s.io/user/quick-start.html#install-clusterctl))
 5. Install `openstack` tool (see [here](https://docs.openstack.org/newton/user-guide/common/cli-install-openstack-command-line-clients.html))
+
+### PowerVC Prerequisites
+1. Create Network - A public network is required for your kubernetes cluster.
+2. Create SSH Key Pair
+3. Import the machine boot image (Download from [here](https://cluster-api-ibmcloud.sigs.k8s.io/machine-images/powervs.html#powervs-images))
+4. Create PowerVC network port (VIP)
 
 #### Create Kind Cluster
 ```console
@@ -65,6 +70,10 @@ extra_args:
 EOF
 ```
 > **Note**: Specify valid <IMAGE_REGISTRY>, e.g `gcr.io/pparab`
+```console
+~ tilt up
+```
+> **Note**: Check UI and wait for all controllers to be up before moving to next step.
 
 #### Create a Cluster
 ```console
