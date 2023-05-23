@@ -45,6 +45,8 @@ clouds:
     region_name: <OS_REGION_NAME>
 EOF
 ```
+> **Note**: Specify valid <OS_AUTH_URL>, <OS_PROJECT_NAME>, <OS_PASSWORD>, <OS_PROJECT_DOMAIN_NAME>, <OS_PROJECT_ID>, <OS_PROJECT_NAME>, <OS_USER_DOMAIN_NAME>, <OS_USERNAME>, <OS_CACERT>, <OS_REGION_NAME>
+
 ```console
 ~ source ./templates/env.rc clouds.yaml capo-pvc
 ```
