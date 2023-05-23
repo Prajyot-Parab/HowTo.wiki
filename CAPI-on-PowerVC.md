@@ -109,3 +109,57 @@ clusterctl generate cluster capo-pvc \
   --worker-machine-count=1 \
   --from ./cluster-template-powervc.yaml | kubectl apply -f -
 ```
+
+Output:
+```
+secret/capo-pvc-cloud-config created
+kubeadmconfigtemplate.bootstrap.cluster.x-k8s.io/capo-pvc-md-0 created
+cluster.cluster.x-k8s.io/capo-pvc created
+machinedeployment.cluster.x-k8s.io/capo-pvc-md-0 created
+kubeadmcontrolplane.controlplane.cluster.x-k8s.io/capo-pvc-control-plane created
+openstackcluster.infrastructure.cluster.x-k8s.io/capo-pvc created
+openstackmachinetemplate.infrastructure.cluster.x-k8s.io/capo-pvc-control-plane created
+openstackmachinetemplate.infrastructure.cluster.x-k8s.io/capo-pvc-md-0 created
+clusterresourceset.addons.cluster.x-k8s.io/crs-cloud-conf created
+secret/powervc-cacert-credential created
+secret/powervc-cloud-credential created
+configmap/cloud-controller-manager-addon created
+```
+
+#### Check the state of the provisioned cluster and machine objects within the local management cluster
+#### Clusters
+```console
+% kubectl get cluster
+NAME       PHASE         AGE   VERSION
+capo-pvc   Provisioned   10m
+```
+
+#### Kubeadm Control Plane
+```console
+% kubectl get kubeadmcontrolplane
+NAME                     CLUSTER    INITIALIZED   API SERVER AVAILABLE   REPLICAS   READY   UPDATED   UNAVAILABLE   AGE   VERSION
+capo-pvc-control-plane   capo-pvc   true                                 1                  1         1             13m   v1.26.2
+```
+
+#### Machines
+```console
+% kubectl get machines           
+NAME                                   CLUSTER    NODENAME                       PROVIDERID                                          PHASE     AGE   VERSION
+capo-pvc-control-plane-9gb8l           capo-pvc   capo-pvc-control-plane-2m8qs   openstack:///d3cdb4b0-40ed-4450-b79c-9909ab1f469b   Running   52m   v1.26.2
+capo-pvc-md-0-7b4888c4f7xgn94p-kvn29   capo-pvc   capo-pvc-md-0-b427q            openstack:///19d286ab-3880-47a9-a850-cafd730007d5   Running   52m   v1.26.2
+```
+
+#### Deploy Container Network Interface (CNI)
+```console
+% clusterctl get kubeconfig capo-pvc > ~/.kube/capo-pvc 
+% export KUBECONFIG=~/.kube/capo-pvc 
+% kubectl apply -f https://docs.projectcalico.org/v3.15/manifests/calico.yaml
+```
+
+#### Check the state of the newly provisioned cluster within PowerVC
+```console
+% kubectl get nodes
+NAME                           STATUS   ROLES           AGE   VERSION
+capo-pvc-control-plane-2m8qs   Ready    control-plane   49m   v1.26.2
+capo-pvc-md-0-b427q            Ready    <none>          42m   v1.26.2
+```
