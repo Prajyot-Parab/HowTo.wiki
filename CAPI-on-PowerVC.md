@@ -27,7 +27,9 @@
 #### Create `clouds.yaml` configuration file
 ```console
 ~ cd ~/projects/cluster-api-provider-openstack
+~ git checkout powervc
 ```
+
 ```console
 ~ cat > clouds.yaml <<EOF
 clouds:
@@ -55,6 +57,7 @@ EOF
 ```console
 ~ cd ~/projects/cluster-api
 ```
+
 ```console
 ~ cat > tilt-settings.yaml <<EOF
 default_registry: <IMAGE_REGISTRY>
@@ -72,6 +75,7 @@ extra_args:
 EOF
 ```
 > **Note**: Specify valid <IMAGE_REGISTRY>, e.g `gcr.io/pparab`
+
 ```console
 ~ tilt up
 ```
