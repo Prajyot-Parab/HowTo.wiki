@@ -11,6 +11,8 @@
 3. Import the machine boot image (Download from [here](https://cluster-api-ibmcloud.sigs.k8s.io/machine-images/powervs.html#powervs-images))
 4. Create PowerVC network port (VIP)
 
+> **Note**: PowerVC host group should not contain spaces or any special characters. This is because the CCM expects the host group name to be without spaces or special characters. For example, the host group in PowerVC should be used as 'DefaultGroup' instead of 'Default Group'.
+
 #### Create Kind Cluster
 ```console
 ~ kind create cluster --name capi-test
